@@ -10,6 +10,7 @@ import {
   Globe as WebIcon,
   ArrowUpRight,
   ExternalLink,
+  Play,
   Lock,
   ArrowLeftRight,
   CreditCard,
@@ -20,6 +21,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { openDemo } from "@/lib/demo";
 import { onShowProject, projectCardId } from "@/lib/show-project";
 
 const projects = [
@@ -31,6 +33,7 @@ const projects = [
       "Web portal for a Dubai education marketplace targeting 400,000+ school and university students. AI-based matching recommends institutions from each user's fee range, course interests and location, alongside verified institution microsites, multi-stage admissions with status tracking, and admin approval workflows in a Turborepo monorepo.",
     image: "/projects/pathways_dxb_cover.webp",
     tags: ["Next.js 16", "React 19", "AI Matching", "Turborepo", "TypeScript", "Tailwind CSS v4"],
+    demo: "pathways",
     category: "web",
     featured: true,
   },
@@ -53,6 +56,7 @@ const projects = [
       "Shared React Native app with role-specific builds for drivers, parents, and paras—covering GPS tracking, trip management, pre-trip inspections, notifications, localization and maps across iOS and Android.",
     image: "/projects/sentryms_cover.webp",
     tags: ["React Native", "Live GPS", "Role-based Builds", "Real-time Tracking"],
+    demo: "transit",
     category: "mobile",
     featured: true,
   },
@@ -467,6 +471,11 @@ function ProjectCard({ project, index, highlighted }: { project: any; index: num
               </div>
 
               <div className="flex flex-wrap items-center gap-3 pt-2" style={{ transform: "translateZ(25px)" }}>
+                {project.demo && (
+                  <Button size="sm" className="rounded-full shadow-sm" onClick={(e) => openDemo(project.demo, e.currentTarget)}>
+                    <Play className="mr-2 h-4 w-4" aria-hidden="true" /> Try the live demo
+                  </Button>
+                )}
                 {project.live && (
                   <Button asChild size="sm" className="rounded-full group/btn shadow-sm transition-all duration-300">
                     <Link href={project.live} target="_blank" rel="noopener noreferrer">

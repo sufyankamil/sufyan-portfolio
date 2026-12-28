@@ -68,7 +68,7 @@ export default function ClientLayout({
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.8 }}
                 onClick={scrollToTop}
-                className="fixed bottom-8 left-8 z-[9999] p-3.5 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 hover:-translate-y-1 transition-all duration-300 shadow-xl shadow-primary/20 border-0"
+                className="fixed bottom-8 left-8 z-40 p-3.5 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 hover:-translate-y-1 transition-all duration-300 shadow-xl shadow-primary/20 border-0"
                 aria-label="Scroll to top"
               >
                 <ArrowUp className="h-5 w-5" />

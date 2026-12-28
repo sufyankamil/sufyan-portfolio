@@ -7,6 +7,7 @@ import Hero from "@/components/hero";
 import Navbar from "@/components/navbar";
 import Projects from "@/components/projects";
 import DubaiDrive from "@/components/drive/dubai-drive";
+import DemoDialog from "@/components/demo-dialog";
 import Skills from "@/components/skills";
 
 const personJsonLd = {
@@ -46,6 +47,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <DemoDialog />
     </div>
   );
 }

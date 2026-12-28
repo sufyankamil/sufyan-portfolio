@@ -1,3 +1,5 @@
+import type { DemoId } from "@/lib/demo";
+
 export type LandmarkId = "difc" | "metro" | "museum" | "frame" | "burjAlArab";
 
 export interface DriveStop {
@@ -18,6 +20,8 @@ export interface DriveStop {
     /** CSS object-position for the pop-up banner; defaults to "top" */
     imagePosition?: string;
     link?: { href: string; label: string };
+    /** Opens a playable demo (components/demo-dialog.tsx) */
+    demo?: DemoId;
   };
 }
 
@@ -55,6 +59,7 @@ export const stops: DriveStop[] = [
       ],
       tags: ["React Native", "Live GPS", "Maps"],
       image: "/projects/sentryms_cover.webp",
+      demo: "transit",
     },
   },
   {
@@ -73,6 +78,7 @@ export const stops: DriveStop[] = [
       ],
       tags: ["Next.js 16", "React 19", "AI matching", "Turborepo"],
       image: "/projects/pathways_dxb_cover.webp",
+      demo: "pathways",
     },
   },
   {

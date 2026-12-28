@@ -3,10 +3,10 @@ import Blog from "@/components/blog";
 import Contact from "@/components/contact";
 import Experience from "@/components/experience";
 import Footer from "@/components/footer";
-import { GateExperience } from "@/components/three/GateExperience";
 import Hero from "@/components/hero";
 import Navbar from "@/components/navbar";
 import Projects from "@/components/projects";
+import DubaiDrive from "@/components/drive/dubai-drive";
 import Skills from "@/components/skills";
 
 const personJsonLd = {
@@ -16,7 +16,6 @@ const personJsonLd = {
   url: "https://sufyankamil.com",
   jobTitle: "Senior Software Engineer",
   image: "https://sufyankamil.com/images/sufyan-kamil.webp",
-  worksFor: { "@type": "Organization", name: "Lauren Information Technologies" },
   address: { "@type": "PostalAddress", addressLocality: "Dubai", addressCountry: "AE" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "University of Mumbai" },
   knowsAbout: ["React Native", "Flutter", "Next.js", "React", "TypeScript", "Node.js", "Supabase", "Firebase"],
@@ -32,9 +31,8 @@ export default function Home() {
       />
       <Navbar />
       <main>
-        <GateExperience />
         <Hero />
-        <div className="border-t border-border/20" />
+        <DubaiDrive />
         <About />
         <div className="border-t border-border/20" />
         <Projects />

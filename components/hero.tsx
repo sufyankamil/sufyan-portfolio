@@ -341,9 +341,19 @@ export default function Hero() {
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.2 }}
-                className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold tracking-wide border border-primary/20"
+                className="flex flex-wrap items-center gap-3 text-sm font-semibold"
               >
-                Senior Software Engineer · Dubai, UAE
+                <a
+                  href="#contact"
+                  onClick={(e) => handleSmoothScroll(e, "#contact")}
+                  className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-1.5 text-primary-foreground transition-colors hover:bg-primary/90"
+                >
+                  <span className="h-2 w-2 rounded-full bg-current motion-safe:animate-pulse" aria-hidden="true" />
+                  Available for work
+                </a>
+                <span className="rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-primary">
+                  Senior Software Engineer · Dubai, UAE
+                </span>
               </motion.div>
               <h1 className="text-4xl md:text-5xl lg:text-7xl font-extrabold tracking-tight leading-tight flex flex-wrap items-center">
                 Building&nbsp;
@@ -364,10 +374,13 @@ export default function Hero() {
                 for mobile & web
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
-                Senior Software Engineer with 6+ years of experience building scalable mobile
+                Senior Software Engineer with 6 years of experience building scalable mobile
                 and web applications across AI, Fintech & Banking. I specialize in cross-platform
                 mobile engineering with Flutter and React Native, and have built systems serving
-                50M+ users.
+                50M+ users.{" "}
+                <span className="font-semibold text-foreground">
+                  I&apos;m open to senior mobile and web engineering roles.
+                </span>
               </p>
               <div className="flex flex-wrap gap-4 pt-2">
                 <Button asChild size="lg" className="rounded-full px-8 shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-all">

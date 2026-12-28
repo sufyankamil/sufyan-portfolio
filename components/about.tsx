@@ -127,7 +127,7 @@ export default function About() {
           </div>
           <h2 className="text-3xl md:text-4xl font-extrabold mb-4">About Me</h2>
           <p className="text-lg text-muted-foreground">
-            I'm a Senior Software Engineer with a degree in Computer Engineering and 6+ years of
+            I'm a Senior Software Engineer with a degree in Computer Engineering and 6 years of
             experience across AI, Fintech & Banking. I work across application architecture,
             RESTful APIs, backend services, databases, authentication, cloud services, CI/CD and
             third-party SDK integrations, with Flutter, React Native, Next.js, React, TypeScript
@@ -192,7 +192,7 @@ export default function About() {
               <p className="text-muted-foreground leading-relaxed">
                 I've built backend and mobile systems serving 300,000+ concurrent users at
                 99.9% uptime, and cut production defects by ~60% through modular architecture,
-                CI/CD and automated testing. At Lauren Information Technologies I build Axis
+                CI/CD and automated testing. At Lauren Information Technologies I built Axis
                 Bank internet banking features in Flutter for a 50M+ user base, a real-time
                 transportation platform in React Native and Next.js, and the web portal for a
                 Dubai education marketplace with AI-based institution matching.
@@ -205,7 +205,7 @@ export default function About() {
             <div className="lg:col-span-2 w-full">
               <div className="grid grid-cols-2 gap-4">
                 <div className="p-6 rounded-2xl bg-primary/5 dark:bg-primary/10 border border-primary/10 flex flex-col items-center justify-center text-center shadow-inner hover:-translate-y-1 transition-all duration-300">
-                  <span className="text-4xl md:text-5xl font-extrabold text-primary mb-2 tracking-tight">6+</span>
+                  <span className="text-4xl md:text-5xl font-extrabold text-primary mb-2 tracking-tight">6</span>
                   <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
                     Years Experience
                   </span>

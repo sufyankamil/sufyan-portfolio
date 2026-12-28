@@ -82,7 +82,7 @@
 }
 
 
-/* Resume "Download PDF": print only the resume dialog contents */
+/* Printing with the resume dialog open prints only the resume */
 @media print {
   @page {
     margin: 12mm;

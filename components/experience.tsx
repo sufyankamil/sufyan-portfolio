@@ -9,11 +9,11 @@ import useEmblaCarousel from "embla-carousel-react";
 
 const experiences = [
   {
-    title: "Senior Software Engineer",
+    title: "Flutter Developer",
     company: "Lauren Information Technologies",
-    period: "July 2023 - Present",
+    period: "July 2023 - Oct 2026",
     description:
-      "Building secure banking features, real-time transportation apps and AI-assisted web platforms with Flutter, React Native, Next.js and TypeScript.",
+      "Built secure banking features, real-time transportation apps and AI-assisted web platforms with Flutter, React Native, Next.js and TypeScript.",
     achievements: [
       "Built Axis Bank (4th largest bank in India) internet banking features in Flutter with a user base of 50 Mn+, covering OAuth authentication, fraud and dispute management and transaction flows, with encrypted API calls and secure on-device storage",
       "Developed React Native mobile applications for a real-time transportation platform, implementing GPS tracking, trip management, route planning, pre-trip inspections, notifications, localization, maps, and role-based workflows across iOS and Android",

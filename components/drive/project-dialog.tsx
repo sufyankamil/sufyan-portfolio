@@ -3,17 +3,18 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { ArrowRight, Check, ExternalLink } from "lucide-react";
+import { ArrowRight, Check, ExternalLink, Play } from "lucide-react";
 import Image from "next/image";
 import type { RefObject } from "react";
 import { Landmark } from "./landmarks";
 import type { DriveStop } from "./stops";
 
-export function ProjectDialog({ stop, open, onOpenChange, onGoToProject, returnFocus }: {
+export function ProjectDialog({ stop, open, onOpenChange, onGoToProject, onDemo, returnFocus }: {
   stop: DriveStop | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onGoToProject: () => void;
+  onDemo: () => void;
   returnFocus: RefObject<HTMLElement | null>;
 }) {
   const project = stop?.project;
@@ -58,6 +59,12 @@ export function ProjectDialog({ stop, open, onOpenChange, onGoToProject, returnF
                   Go to this project
                   <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
                 </Button>
+                {project.demo && (
+                  <Button variant="outline" className="rounded-full" onClick={onDemo}>
+                    <Play className="mr-2 h-4 w-4" aria-hidden="true" />
+                    Try the live demo
+                  </Button>
+                )}
                 {project.link && (
                   <Button asChild variant="outline" className="rounded-full">
                     <a href={project.link.href} target="_blank" rel="noopener noreferrer">

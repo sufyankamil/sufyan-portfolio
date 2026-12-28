@@ -4,6 +4,7 @@ import { useScroll } from "framer-motion";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { projectCardId, showProject } from "@/lib/show-project";
+import { openDemo } from "@/lib/demo";
 import "./drive.css";
 import { DriveDefs, Landmark } from "./landmarks";
 import { ProjectDialog } from "./project-dialog";
@@ -245,6 +246,15 @@ export default function DubaiDrive() {
           openedFrom.current = document.getElementById(projectCardId(id)) ?? openedFrom.current;
           setOpen(false);
           showProject(id);
+        }}
+        onDemo={() => {
+          const demo = selected?.project?.demo;
+          if (!demo) return;
+          // The demo takes focus now and hands it back to the sign when it closes
+          const sign = openedFrom.current;
+          openedFrom.current = null;
+          setOpen(false);
+          openDemo(demo, sign);
         }}
       />
     </section>

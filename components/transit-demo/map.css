@@ -1,0 +1,35 @@
+/* Map palette, by day and by night, from the site's blue and cyan tokens. */
+.transit-map {
+  --land: #e9eef9;
+  --road: #ffffff;
+  --road-edge: #cdd6ea;
+  --building: #d3dcf0;
+  --park: #c9e5d3;
+  --tree: #6fae8a;
+  --water: #a9dcec;
+  --label: #46506e;
+  --route: #1433b8;
+  --route-done: #94a3d4;
+  --other: #0f7f93;
+  --jam: #d92d20;
+  --stop: #ffffff;
+  --bus: #f6b71e;
+  --bus-dark: #1c2340;
+}
+.dark .transit-map {
+  --land: #111a38;
+  --road: #2a3763;
+  --road-edge: #0b1228;
+  --building: #1c284f;
+  --park: #14403f;
+  --tree: #2f7d6c;
+  --water: #14466a;
+  --label: #b9c5e6;
+  --route: #3fe3f5;
+  --route-done: #3f6d94;
+  --other: #b3a1ff;
+  --jam: #ff6b5e;
+  --stop: #0b1228;
+  --bus: #ffc933;
+  --bus-dark: #0b1228;
+}

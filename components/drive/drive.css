@@ -1,0 +1,90 @@
+/* Scene palette. Light = Dubai by day, dark = Dubai by night, both built from
+   the site's own blue / navy / cyan tokens in globals.css. */
+.drive {
+  --sky-mid: #dce7ff;
+  --sky-low: #b9cffb;
+  --far: #c5d4f5;
+  --mid-a: #a9bdec;
+  --mid-b: #8ea6df;
+  --mid-win: #d5e1fb;
+  --glass-a: #6f93ee;
+  --glass-b: #2446c4;
+  --glass-c: #14308f;
+  --edge: #dce7ff;
+  --win: #bcd0ff;
+  --stone: #f7f5f0;
+  --stone-b: #cfd3e2;
+  --metal: #ffffff;
+  --metal-b: #a9b5d6;
+  --script: #2446c4;
+  --gold: #e3b04b;
+  --gold-b: #b17e25;
+  --green: #4d9a78;
+  --green-b: #2f7560;
+  --trunk: #a5794f;
+  --sand: #efe4cd;
+  --kerb: #ffffff;
+  --road: #434b69;
+  --lane: #ffffff;
+  --sea: #35a7c4;
+  --sea-b: #1c7da3;
+  --foam: #d9f5fa;
+  --lamp: transparent;
+  --beam: transparent;
+  --car: #1433b8;
+  --car-b: #0d237f;
+  --car-glass: #cfe0ff;
+  --u: calc(max(100svh, 560px) / 900);
+}
+.dark .drive {
+  --sky-mid: #0d1738;
+  --sky-low: #1d3a72;
+  --far: #14234d;
+  --mid-a: #1a2f63;
+  --mid-b: #111f48;
+  --mid-win: #5d95c9;
+  --glass-a: #2c539c;
+  --glass-b: #152c66;
+  --glass-c: #0c1b45;
+  --edge: #62e6f5;
+  --win: #a5f3fb;
+  --stone: #54699b;
+  --stone-b: #2b3b6b;
+  --metal: #9db4dd;
+  --metal-b: #37508c;
+  --script: #8ff6ff;
+  --gold: #e8b85a;
+  --gold-b: #8a6430;
+  --green: #1f6660;
+  --green-b: #134345;
+  --trunk: #4b4258;
+  --sand: #141d3e;
+  --kerb: #3a4c80;
+  --road: #0a0f22;
+  --lane: #7f93c4;
+  --sea: #12386a;
+  --sea-b: #0a1e44;
+  --foam: #4fc9dc;
+  --lamp: #ffe2a0;
+  --beam: #fff0c4;
+  --car: #e9eefb;
+  --car-b: #9fb0d8;
+  --car-glass: #1b2c5a;
+}
+
+@keyframes drive-train {
+  from { transform: translateX(-2200px); }
+  to { transform: translateX(3700px); }
+}
+.drive-train { animation: drive-train 38s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .drive-train { animation: none; }
+}
+
+/* Below lg the heading sits above the skyline, so keep the tower under it */
+@media (max-width: 1023px) {
+  .drive-khalifa {
+    transform-origin: 0 0;
+    transform: translate(200px, 600px) scale(0.66) translate(-200px, -600px);
+  }
+}

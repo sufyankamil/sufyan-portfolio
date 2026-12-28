@@ -63,13 +63,13 @@ export default function Contact() {
           {/* Header indicator inside card */}
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20 text-[10px] font-semibold tracking-wide">
             <span className="w-1.5 h-1.5 bg-primary rounded-full animate-ping"></span>
-            AVAILABLE FOR NEW PROJECTS
+            AVAILABLE FOR WORK
           </div>
 
           <div className="text-center space-y-2">
             <h3 className="text-2xl font-bold tracking-tight">Let's Connect</h3>
             <p className="text-sm text-muted-foreground max-w-xs">
-              Feel free to reach out via email or connect with me on professional platforms.
+              I'm open to senior mobile and web engineering roles. Email me or connect on LinkedIn.
             </p>
           </div>
 

@@ -19,7 +19,8 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { onShowProject, projectCardId } from "@/lib/show-project";
 
 const projects = [
   {
@@ -135,6 +136,7 @@ const projects = [
 
 export default function Projects() {
   const [activeTab, setActiveTab] = useState("all");
+  const [highlighted, setHighlighted] = useState<number | null>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -142,6 +144,50 @@ export default function Projects() {
   const springConfig = { damping: 35, stiffness: 140 };
   const bgX = useSpring(useTransform(mouseX, [-0.5, 0.5], [45, -45]), springConfig);
   const bgY = useSpring(useTransform(mouseY, [-0.5, 0.5], [45, -45]), springConfig);
+
+  // Another section (the Dubai drive) asked to see one project
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    let observer: IntersectionObserver | undefined;
+
+    const unsubscribe = onShowProject((id) => {
+      clearTimeout(timer);
+      observer?.disconnect();
+      setHighlighted(null);
+      setActiveTab("all"); // the card may be filtered out
+
+      // Wait for the filter to apply and the dialog to release the page scroll
+      timer = setTimeout(() => {
+        const card = document.getElementById(projectCardId(id));
+        if (!card) return;
+
+        // offsetTop ignores the cards' entrance and layout transforms
+        let top = 0;
+        for (let el: HTMLElement | null = card; el; el = el.offsetParent as HTMLElement | null) top += el.offsetTop;
+        const navbar = document.querySelector("header")?.offsetHeight ?? 0;
+        const spare = window.innerHeight - navbar - card.offsetHeight;
+        window.scrollTo({ top: top - navbar - Math.max(spare / 2, 16), behavior: "smooth" });
+
+        // Start the highlight once the card is on screen, not while still scrolling
+        observer = new IntersectionObserver(
+          ([entry]) => {
+            if (!entry.isIntersecting) return;
+            observer?.disconnect();
+            setHighlighted(id);
+            timer = setTimeout(() => setHighlighted(null), 1800);
+          },
+          { threshold: 0.7 }
+        );
+        observer.observe(card);
+      }, 150);
+    });
+
+    return () => {
+      unsubscribe();
+      clearTimeout(timer);
+      observer?.disconnect();
+    };
+  }, []);
 
   const handleSectionMouseMove = (e: React.MouseEvent) => {
     if (!sectionRef.current) return;
@@ -229,7 +275,7 @@ export default function Projects() {
         >
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, index) => (
-              <ProjectCard key={project.id} project={project} index={index} />
+              <ProjectCard key={project.id} project={project} index={index} highlighted={project.id === highlighted} />
             ))}
           </AnimatePresence>
         </motion.div>
@@ -246,7 +292,7 @@ export default function Projects() {
   );
 }
 
-function ProjectCard({ project, index }: { project: any; index: number }) {
+function ProjectCard({ project, index, highlighted }: { project: any; index: number; highlighted: boolean }) {
   const cardRef = useRef<HTMLDivElement>(null);
   
   const x = useMotionValue(0);
@@ -281,13 +327,15 @@ function ProjectCard({ project, index }: { project: any; index: number }) {
 
   return (
     <motion.div
+      id={projectCardId(project.id)}
+      tabIndex={-1}
       layout
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95 }}
       viewport={{ once: true }}
       transition={{ duration: 0.65, delay: index * 0.05 }}
-      className={`h-full ${gridSpan}`}
+      className={`h-full rounded-[2.5rem] outline-none ${gridSpan}`}
       style={{ perspective: "1200px" }}
     >
       <motion.div
@@ -297,7 +345,7 @@ function ProjectCard({ project, index }: { project: any; index: number }) {
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
         className="h-full group"
       >
-        <Card className="overflow-hidden h-full flex flex-col hover:shadow-2xl hover:shadow-primary/10 border border-border/40 bg-card/30 hover:bg-card/75 dark:bg-zinc-900/10 dark:hover:bg-zinc-900/50 backdrop-blur-md rounded-[2.5rem] transition-all duration-500 relative p-4" style={{ transformStyle: "preserve-3d" }}>
+        <Card className={`overflow-hidden h-full flex flex-col hover:shadow-2xl hover:shadow-primary/10 border border-border/40 bg-card/30 hover:bg-card/75 dark:bg-zinc-900/10 dark:hover:bg-zinc-900/50 backdrop-blur-md rounded-[2.5rem] transition-all duration-500 relative p-4 ${highlighted ? "border-primary ring-4 ring-primary/60" : ""}`} style={{ transformStyle: "preserve-3d" }}>
           
           {/* Card Hover Glow effect */}
           <div className="absolute -inset-px bg-gradient-to-tr from-primary/10 to-accent/10 rounded-[2.5rem] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none -z-10" />

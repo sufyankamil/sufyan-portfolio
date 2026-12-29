@@ -2,3 +2,8 @@ name = "sufyan-portfolio"
 compatibility_date = "2026-02-19"
 compatibility_flags = ["nodejs_compat"]
 pages_build_output_dir = "out"
+
+# Demo opens and CV downloads, written by functions/api/count.ts
+[[analytics_engine_datasets]]
+binding = "STATS"
+dataset = "portfolio_events"

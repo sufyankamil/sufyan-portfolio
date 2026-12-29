@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "stats": "node --env-file-if-exists=.env.local scripts/stats.mjs"
   },
   "dependencies": {
     "@emotion/is-prop-valid": "latest",

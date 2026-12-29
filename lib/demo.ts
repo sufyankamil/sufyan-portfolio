@@ -1,4 +1,6 @@
-export type DemoId = "transit" | "pathways";
+import { count } from "./stats";
+
+export type DemoId = "transit" | "pathways" | "civicnet";
 
 interface Request {
   id: DemoId;
@@ -9,6 +11,7 @@ interface Request {
 const EVENT = "portfolio:open-demo";
 
 export function openDemo(id: DemoId, trigger: HTMLElement | null) {
+  count(`demo-${id}`);
   window.dispatchEvent(new CustomEvent<Request>(EVENT, { detail: { id, trigger } }));
 }
 

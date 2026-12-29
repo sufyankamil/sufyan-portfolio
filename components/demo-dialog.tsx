@@ -11,6 +11,7 @@ const loading = () => <DialogTitle className="p-6 text-base font-medium">Loading
 const demos = {
   transit: dynamic(() => import("./transit-demo/demo"), { ssr: false, loading }),
   pathways: dynamic(() => import("./pathways-demo/demo"), { ssr: false, loading }),
+  civicnet: dynamic(() => import("./civicnet-demo/demo"), { ssr: false, loading }),
 };
 
 export default function DemoDialog() {

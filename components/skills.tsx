@@ -124,9 +124,9 @@ export default function Skills() {
                 </p>
                 <div className="space-y-6 mt-auto">
                   {[
-                    { name: "Flutter & React Native", usedIn: "TransitMS, Transit Rider, Donor Connect, CivicNet" },
+                    { name: "Flutter & React Native", usedIn: "TransitMS, Transit Rider, CivicNet" },
                     { name: "Frontend (React / Next.js)", usedIn: "Pathways DXB, Transit Web Portal" },
-                    { name: "Backend (Node.js & Databases)", usedIn: "Node.js & Supabase APIs, SaaS-ScrapeFlow" }
+                    { name: "Backend (Node.js & Databases)", usedIn: "Node.js & Supabase APIs, CivicNet" }
                   ].map((skill) => (
                     <div key={skill.name} className="border-l-2 border-primary/40 pl-4">
                       <span className="font-semibold text-sm block mb-1">{skill.name}</span>
@@ -202,9 +202,9 @@ export default function Skills() {
                   {[
                     { name: "Firebase", desc: "Auth, Firestore, Cloud Messaging & Analytics." },
                     { name: "Supabase", desc: "Postgres database, Edge Functions & real-time sync." },
-                    { name: "MongoDB", desc: "Document storage for Node.js APIs & scrapers." },
+                    { name: "MongoDB", desc: "Document storage for Node.js APIs." },
                     { name: "PostgreSQL", desc: "Relational modeling, analytical queries & views." },
-                    { name: "Node.js", desc: "Express / Koa API frameworks & scraping workers." }
+                    { name: "Node.js", desc: "Express / Koa API frameworks." }
                   ].map((db) => (
                     <div key={db.name} className="relative group">
                       <span className="px-4 py-2 bg-background border border-border/50 hover:border-primary/45 rounded-full text-xs font-semibold hover:text-primary transition-all duration-300 cursor-help block">

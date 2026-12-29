@@ -1,14 +1,14 @@
 // A simulated school run. Everything here is pure: the same state and the same
 // elapsed minutes always give the same result. All names and places are made up.
 
-type Point = readonly [number, number];
+export type Point = readonly [number, number];
 export type RouteId = "main" | "detour";
 
 export const MAP = { width: 800, top: -110, bottom: 650 };
 export const ROADS = { x: [120, 280, 440, 600, 720], y: [-30, 90, 210, 330, 450, 570] };
 
 const CORNER = 18;
-const UNITS_PER_MIN = 54;
+export const UNITS_PER_MIN = 54;
 const DWELL_MIN = 1;
 const TRAFFIC_SPEED = 0.2;
 const NEARBY_MIN = 2;
@@ -31,7 +31,8 @@ const TRAFFIC_TO: Point = [530, 210];
 const START: Point[] = [[120, 450], [120, 330], [280, 330], [280, 210]];
 const FINISH: Point[] = [[600, 210], [600, 330], [720, 330], [720, 415]];
 
-function buildRoute(corners: Point[]) {
+/** A drivable line through these corners, with the corners rounded off. */
+export function buildPath(corners: Point[]) {
   const points: Point[] = [corners[0]];
   for (let i = 1; i < corners.length - 1; i++) {
     const [px, py] = corners[i - 1];
@@ -76,9 +77,14 @@ function buildRoute(corners: Point[]) {
     lengths,
     length: lengths[lengths.length - 1],
     d: "M" + points.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L"),
-    stopAt: stops.map((s) => distanceTo(s.at)),
     distanceTo,
   };
+}
+export type Path = ReturnType<typeof buildPath>;
+
+function buildRoute(corners: Point[]) {
+  const path = buildPath(corners);
+  return { ...path, stopAt: stops.map((s) => path.distanceTo(s.at)) };
 }
 
 export const routes = {
@@ -90,8 +96,7 @@ export const routes = {
 const TURN_OFF = routes.main.distanceTo([280, 210 + CORNER]);
 const JAM = { from: routes.main.distanceTo(TRAFFIC_FROM), to: routes.main.distanceTo(TRAFFIC_TO) };
 
-export function pointAt(route: RouteId, distance: number): Point {
-  const { points, lengths, length } = routes[route];
+export function pointOn({ points, lengths, length }: Path, distance: number): Point {
   const d = Math.max(0, Math.min(length, distance));
   let i = 1;
   while (i < lengths.length - 1 && lengths[i] < d) i++;
@@ -102,11 +107,14 @@ export function pointAt(route: RouteId, distance: number): Point {
   return [ax + (bx - ax) * t, ay + (by - ay) * t];
 }
 
-export function headingAt(route: RouteId, distance: number) {
-  const [ax, ay] = pointAt(route, distance - 7);
-  const [bx, by] = pointAt(route, distance + 7);
+export function headingOn(path: Path, distance: number) {
+  const [ax, ay] = pointOn(path, distance - 7);
+  const [bx, by] = pointOn(path, distance + 7);
   return (Math.atan2(by - ay, bx - ax) * 180) / Math.PI;
 }
+
+export const pointAt = (route: RouteId, distance: number) => pointOn(routes[route], distance);
+export const headingAt = (route: RouteId, distance: number) => headingOn(routes[route], distance);
 
 export interface TripEvent {
   id: number;

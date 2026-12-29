@@ -25,7 +25,7 @@ export function Accept({ helper, request }: { helper: Match; request: string }) 
           <p className="mt-1 text-sm sm:text-base">
             {accepted
               ? "Accepting shared your exact location and opened the chat."
-              : "Until you accept, your address stays private and nobody can message you."}
+              : "In this demo, accepting shares your exact location and opens the chat."}
           </p>
         </div>
         {!accepted && <Button className="h-11 w-full px-6 sm:w-auto" onClick={() => setAccepted(true)}>Accept {helper.name}</Button>}

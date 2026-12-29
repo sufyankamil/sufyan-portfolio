@@ -3,8 +3,9 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { ArrowRight, Check, ExternalLink, Play } from "lucide-react";
+import { ArrowRight, BookOpen, Check, ExternalLink, Play } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import type { RefObject } from "react";
 import { Landmark } from "./landmarks";
 import type { DriveStop } from "./stops";
@@ -63,6 +64,14 @@ export function ProjectDialog({ stop, open, onOpenChange, onGoToProject, onDemo,
                   <Button variant="outline" className="rounded-full" onClick={onDemo}>
                     <Play className="mr-2 h-4 w-4" aria-hidden="true" />
                     Try the live demo
+                  </Button>
+                )}
+                {project.caseStudy && (
+                  <Button asChild variant="outline" className="rounded-full">
+                    <Link href={project.caseStudy}>
+                      <BookOpen className="mr-2 h-4 w-4" aria-hidden="true" />
+                      Case study
+                    </Link>
                   </Button>
                 )}
                 {project.link && (

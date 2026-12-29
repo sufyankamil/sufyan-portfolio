@@ -56,7 +56,7 @@ export function Ask({ request, onChange, onChoose }: {
             </dl>
 
             <h3 className="mt-6 text-base font-bold">Best neighbours for this</h3>
-            <p className="text-sm text-muted-foreground">Ranked by skill and distance. The more urgent it is, the more distance counts.</p>
+            <p className="text-sm text-muted-foreground">This demo ranks by skill and distance. The more urgent it is, the more distance counts.</p>
             <ul className="relative mt-4 space-y-3">
               <AnimatePresence mode="popLayout" initial={false}>
                 {matches.map((match, i) => (

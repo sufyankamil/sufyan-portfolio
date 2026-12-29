@@ -1,6 +1,6 @@
 import { count } from "./stats";
 
-export type DemoId = "transit" | "pathways" | "civicnet";
+export type DemoId = "transit" | "pathways" | "civicnet" | "rider" | "portal" | "scrapeflow" | "crypto" | "donor";
 
 interface Request {
   id: DemoId;

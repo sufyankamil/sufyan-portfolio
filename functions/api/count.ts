@@ -7,7 +7,10 @@ interface Context {
 }
 
 const SITE = "https://sufyankamil.com";
-const events = ["demo-transit", "demo-pathways", "demo-civicnet", "cv-download"];
+const events = [
+  "demo-transit", "demo-pathways", "demo-civicnet", "demo-rider", "demo-portal", "demo-scrapeflow", "demo-crypto", "demo-donor",
+  "cv-download",
+];
 
 export async function onRequestPost({ request, env }: Context) {
   // Leaves out preview deployments and other websites

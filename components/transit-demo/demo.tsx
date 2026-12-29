@@ -3,7 +3,8 @@
 import { Button } from "@/components/ui/button";
 import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Bell, Check, ChevronDown, FastForward, Pause, Play, Route, RotateCcw, TriangleAlert } from "lucide-react";
-import { useEffect, useReducer, useState } from "react";
+import { useReducer, useState } from "react";
+import { usePlaying, useTicker } from "../demo-parts";
 import { BusMap } from "./bus-map";
 import {
   advance,
@@ -44,24 +45,10 @@ export default function TransitDemo() {
   const [role, setRole] = useState<"parent" | "driver">("parent");
   const [stop, setStop] = useState(3);
   const [fast, setFast] = useState(false);
-  // Nothing moves until asked for people who prefer reduced motion
-  const [playing, setPlaying] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [playing, setPlaying] = usePlaying();
   const running = playing && !trip.done;
 
-  useEffect(() => {
-    if (!running) return;
-    let frame = 0;
-    let last = performance.now();
-    const loop = (now: number) => {
-      // Capped so the bus doesn't leap ahead after the tab was in the background
-      const seconds = Math.min((now - last) / 1000, 0.1);
-      last = now;
-      dispatch({ type: "tick", minutes: seconds * PACE * (fast ? 3 : 1) });
-      frame = requestAnimationFrame(loop);
-    };
-    frame = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(frame);
-  }, [running, fast]);
+  useTicker(running, (seconds) => dispatch({ type: "tick", minutes: seconds * PACE * (fast ? 3 : 1) }));
 
   const restart = () => {
     dispatch({ type: "restart" });

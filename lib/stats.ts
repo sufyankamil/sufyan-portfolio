@@ -1,6 +1,8 @@
+import type { DemoId } from "./demo";
+
 // Counts a few actions, without cookies or anything about the visitor.
 // functions/api/count.ts receives them; `npm run stats` shows the totals.
-export type StatEvent = "demo-transit" | "demo-pathways" | "demo-civicnet" | "cv-download";
+export type StatEvent = `demo-${DemoId}` | "cv-download";
 
 export function count(event: StatEvent) {
   try {

@@ -13,6 +13,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Download, Menu, Smartphone, X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { RESUME_PDF } from "@/lib/resume";
+import { count } from "@/lib/stats";
 import ResumeView from "./resume-view";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -209,7 +210,7 @@ export default function Navbar() {
               Sufyan Kamil - Resume
             </DialogTitle>
             <Button asChild size="sm" className="rounded-full">
-              <a href={RESUME_PDF} download>
+              <a href={RESUME_PDF} download onClick={() => count("cv-download")}>
                 <Download className="w-4 h-4 mr-2" /> Download PDF
               </a>
             </Button>

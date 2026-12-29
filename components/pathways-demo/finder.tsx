@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, ChevronDown, Minus } from "lucide-react";
+import { Score } from "../demo-parts";
 import { areas, BUDGET, interests, money, rank, type Area, type Match, type Preferences } from "./matching";
 
 const SHOWN = 3;
@@ -106,24 +107,6 @@ export function Finder({ preferences, onChange, onApply }: {
           </AnimatePresence>
         </ul>
       </div>
-    </div>
-  );
-}
-
-function Score({ value }: { value: number }) {
-  return (
-    <div className="relative h-16 w-16 shrink-0">
-      <svg viewBox="0 0 64 64" className="h-full w-full -rotate-90" aria-hidden="true">
-        <circle cx="32" cy="32" r="27" fill="none" strokeWidth="6" className="stroke-muted" />
-        <circle
-          cx="32" cy="32" r="27" fill="none" strokeWidth="6" strokeLinecap="round" pathLength="100"
-          strokeDasharray={`${value} 100`}
-          className="stroke-primary transition-[stroke-dasharray] duration-500 motion-reduce:transition-none"
-        />
-      </svg>
-      <span className="absolute inset-0 grid place-items-center text-sm font-extrabold tabular-nums">
-        {value}%<span className="sr-only"> match</span>
-      </span>
     </div>
   );
 }

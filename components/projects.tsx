@@ -49,6 +49,30 @@ const projects = [
     featured: false,
   },
   {
+    id: 8,
+    title: "CivicNet — Neighbours Helping Neighbours",
+    description:
+      "A community help app I designed, built and shipped on my own. Neighbours post what they need, AI sorts the request, and Gemini embeddings with pgvector find people nearby with the right skills. Chat and exact location stay private until a helper is accepted.",
+    image: "/projects/civicnet_request.webp",
+    tags: ["Flutter", "Gemini AI", "pgvector", "Supabase", "Row Level Security", "Firebase"],
+    demo: "civicnet",
+    website: "https://www.civicnet.app",
+    live: "https://apps.apple.com/app/id6761416586",
+    liveLabel: "App Store",
+    category: "mobile",
+    featured: true,
+  },
+  {
+    id: 5,
+    title: "Donor Connect",
+    description:
+      "A mobile application connecting blood donors with recipients, featuring real-time notifications and location-based matching.",
+    image: "/projects/donor_connect_cover.webp",
+    tags: ["Flutter", "Firebase", "Google Maps API", "Real-time Database"],
+    category: "mobile",
+    featured: false,
+  },
+  {
     id: 2,
     title: "TransitMS — Driver / Parent / Para",
     client: true,
@@ -83,16 +107,6 @@ const projects = [
     featured: true,
   },
   {
-    id: 5,
-    title: "Donor Connect",
-    description:
-      "A mobile application connecting blood donors with recipients, featuring real-time notifications and location-based matching.",
-    image: "/projects/donor_connect_cover.webp",
-    tags: ["Flutter", "Firebase", "Google Maps API", "Real-time Database"],
-    category: "mobile",
-    featured: false,
-  },
-  {
     id: 6,
     title: "OAuth Web App",
     description:
@@ -111,19 +125,6 @@ const projects = [
     tags: ["React", "Node.js", "MongoDB", "REST API"],
     github: "https://github.com/sufyankamil/SaaS-ScrapeFlow",
     category: "web",
-    featured: false,
-  },
-  {
-    id: 8,
-    title: "CivicNet",
-    description:
-      "A Flutter application designed to connect, help, and build community, empowering users to engage in civic activities.",
-    image: "/projects/civicnet_feature_graphic.webp",
-    tags: ["Flutter", "Dart", "Community", "Supabase", "Firebase"],
-    github: "https://github.com/sufyankamil/ai-civicnet",
-    live: "https://apps.apple.com/app/id6761416586",
-    liveLabel: "App Store",
-    category: "mobile",
     featured: false,
   },
   {
@@ -480,6 +481,13 @@ function ProjectCard({ project, index, highlighted }: { project: any; index: num
                   <Button asChild size="sm" className="rounded-full group/btn shadow-sm transition-all duration-300">
                     <Link href={project.live} target="_blank" rel="noopener noreferrer">
                       <ExternalLink className="w-4 h-4 mr-2 group-hover/btn:scale-110 transition-transform" /> {project.liveLabel ?? "Live"}
+                    </Link>
+                  </Button>
+                )}
+                {project.website && (
+                  <Button asChild size="sm" variant="outline" className="rounded-full border-primary/20 hover:bg-primary hover:text-primary-foreground group/btn shadow-sm transition-all duration-300">
+                    <Link href={project.website} target="_blank" rel="noopener noreferrer">
+                      <WebIcon className="w-4 h-4 mr-2 group-hover/btn:scale-110 transition-transform" /> Website
                     </Link>
                   </Button>
                 )}

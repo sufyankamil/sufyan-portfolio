@@ -88,13 +88,18 @@ export const stops: DriveStop[] = [
     x: 2980,
     project: {
       id: 8,
-      context: "Personal project",
-      summary: "An app designed to connect, help and build community, making it easier to take part in civic activities.",
-      highlights: ["Built in Flutter with Supabase and Firebase", "Published on the App Store"],
-      tags: ["Flutter", "Supabase", "Firebase"],
+      context: "Personal project, designed and built solo",
+      summary: "Neighbours post what they need, and AI finds the people nearby who can help.",
+      highlights: [
+        "AI matching by meaning, distance and urgency",
+        "Chat and exact location stay private until a helper is accepted",
+        "Live on the App Store, with its own website",
+      ],
+      tags: ["Flutter", "Supabase", "Gemini", "pgvector"],
       image: "/projects/civicnet_feature_graphic.webp",
       imagePosition: "center",
       link: { href: "https://apps.apple.com/app/id6761416586", label: "View on the App Store" },
+      demo: "civicnet",
     },
   },
   {

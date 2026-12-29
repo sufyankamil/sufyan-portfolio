@@ -5,13 +5,13 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from "framer-motion";
 import {
+  BookOpen,
   Github,
   Smartphone,
   Globe as WebIcon,
   ArrowUpRight,
   ExternalLink,
   Play,
-  Lock,
   ArrowLeftRight,
   CreditCard,
   ReceiptText,
@@ -52,10 +52,11 @@ const projects = [
     id: 8,
     title: "CivicNet — Neighbours Helping Neighbours",
     description:
-      "A community help app I designed, built and shipped on my own. Neighbours post what they need, AI sorts the request, and Gemini embeddings with pgvector find people nearby with the right skills. Chat and exact location stay private until a helper is accepted.",
+      "A community help app I designed, built and shipped on my own. Neighbours post what they need, AI sorts the request, and Gemini embeddings with pgvector find people nearby with the right skills. Chat messages are encrypted on the phone before they're sent.",
     image: "/projects/civicnet_request.webp",
     tags: ["Flutter", "Gemini AI", "pgvector", "Supabase", "Row Level Security", "Firebase"],
     demo: "civicnet",
+    caseStudy: "/work/civicnet",
     website: "https://www.civicnet.app",
     live: "https://apps.apple.com/app/id6761416586",
     liveLabel: "App Store",
@@ -66,9 +67,10 @@ const projects = [
     id: 5,
     title: "Donor Connect",
     description:
-      "A mobile application connecting blood donors with recipients, featuring real-time notifications and location-based matching.",
+      "An early design for a blood donation app. The Flutter screens are built with sample data: onboarding, sign-in, clinic search, an intake form, a calendar and history. The demo shows the idea: matching donors by blood type and distance.",
     image: "/projects/donor_connect_cover.webp",
-    tags: ["Flutter", "Firebase", "Google Maps API", "Real-time Database"],
+    tags: ["Flutter", "Dart", "FlutterFlow", "Provider"],
+    demo: "donor",
     category: "mobile",
     featured: false,
   },
@@ -92,6 +94,7 @@ const projects = [
       "Passenger-facing React Native app for non-emergency medical transport—book trips, track live status on a map, and manage visits, history, and support.",
     image: "/projects/sentry_rider_cover.webp",
     tags: ["React Native", "Maps", "Trip Booking", "NEMT"],
+    demo: "rider",
     category: "mobile",
     featured: false,
   },
@@ -103,6 +106,7 @@ const projects = [
       "Next.js operations dashboard for school districts—route planning, live trip monitoring, fleet and student management, and admin workflows for safe daily transport.",
     image: "/projects/sentryride_web_cover.webp",
     tags: ["Next.js", "React", "TypeScript", "Operations Dashboard"],
+    demo: "portal",
     category: "web",
     featured: true,
   },
@@ -120,9 +124,10 @@ const projects = [
     id: 7,
     title: "SaaS-ScrapeFlow",
     description:
-      "A full-stack web application for automated web scraping, data extraction, and analysis with customizable workflows.",
+      "A web scraping workflow builder, still in progress. Sign-in and creating and saving your own workflows are built so far; running the scrapes comes next. The demo shows the idea.",
     image: "/projects/saas_scrapeflow_cover.webp",
-    tags: ["React", "Node.js", "MongoDB", "REST API"],
+    tags: ["Next.js", "TypeScript", "Prisma", "SQLite", "Clerk"],
+    demo: "scrapeflow",
     github: "https://github.com/sufyankamil/SaaS-ScrapeFlow",
     category: "web",
     featured: false,
@@ -134,6 +139,7 @@ const projects = [
       "A comprehensive cryptocurrency tracking application offering real-time market data, portfolio management, and price alerts.",
     image: "/projects/crypto_tracker_cover.webp",
     tags: ["React Native", "Redux", "CoinGecko API", "Charts"],
+    demo: "crypto",
     category: "mobile",
     featured: false,
   },
@@ -477,6 +483,13 @@ function ProjectCard({ project, index, highlighted }: { project: any; index: num
                     <Play className="mr-2 h-4 w-4" aria-hidden="true" /> Try the live demo
                   </Button>
                 )}
+                {project.caseStudy && (
+                  <Button asChild size="sm" variant="outline" className="rounded-full border-primary/20 hover:bg-primary hover:text-primary-foreground shadow-sm transition-all duration-300">
+                    <Link href={project.caseStudy}>
+                      <BookOpen className="w-4 h-4 mr-2" aria-hidden="true" /> Case study
+                    </Link>
+                  </Button>
+                )}
                 {project.live && (
                   <Button asChild size="sm" className="rounded-full group/btn shadow-sm transition-all duration-300">
                     <Link href={project.live} target="_blank" rel="noopener noreferrer">
@@ -497,11 +510,6 @@ function ProjectCard({ project, index, highlighted }: { project: any; index: num
                       <Github className="w-4 h-4 mr-2 group-hover/btn:scale-110 transition-transform" /> Code
                     </Link>
                   </Button>
-                )}
-                {project.client && !project.live && (
-                  <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-                    <Lock className="w-3.5 h-3.5" /> Client project · code under NDA
-                  </span>
                 )}
               </div>
             </CardContent>

@@ -12,6 +12,11 @@ const demos = {
   transit: dynamic(() => import("./transit-demo/demo"), { ssr: false, loading }),
   pathways: dynamic(() => import("./pathways-demo/demo"), { ssr: false, loading }),
   civicnet: dynamic(() => import("./civicnet-demo/demo"), { ssr: false, loading }),
+  rider: dynamic(() => import("./rider-demo/demo"), { ssr: false, loading }),
+  portal: dynamic(() => import("./portal-demo/demo"), { ssr: false, loading }),
+  scrapeflow: dynamic(() => import("./scrapeflow-demo/demo"), { ssr: false, loading }),
+  crypto: dynamic(() => import("./crypto-demo/demo"), { ssr: false, loading }),
+  donor: dynamic(() => import("./donor-demo/demo"), { ssr: false, loading }),
 };
 
 export default function DemoDialog() {

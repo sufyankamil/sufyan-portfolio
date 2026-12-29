@@ -22,6 +22,8 @@ export interface DriveStop {
     link?: { href: string; label: string };
     /** Opens a playable demo (components/demo-dialog.tsx) */
     demo?: DemoId;
+    /** Path of the case study page */
+    caseStudy?: string;
   };
 }
 
@@ -91,8 +93,8 @@ export const stops: DriveStop[] = [
       context: "Personal project, designed and built solo",
       summary: "Neighbours post what they need, and AI finds the people nearby who can help.",
       highlights: [
-        "AI matching by meaning, distance and urgency",
-        "Chat and exact location stay private until a helper is accepted",
+        "AI matching by meaning, not keywords",
+        "Chat messages encrypted on the phone before they're sent",
         "Live on the App Store, with its own website",
       ],
       tags: ["Flutter", "Supabase", "Gemini", "pgvector"],
@@ -100,6 +102,7 @@ export const stops: DriveStop[] = [
       imagePosition: "center",
       link: { href: "https://apps.apple.com/app/id6761416586", label: "View on the App Store" },
       demo: "civicnet",
+      caseStudy: "/work/civicnet",
     },
   },
   {
